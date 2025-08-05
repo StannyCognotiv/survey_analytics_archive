@@ -1,0 +1,59 @@
+# Combined Pipeline Run Configuration
+# Replaces individual module run configs for integrated pipeline
+
+# Input/Output Settings
+input_settings:
+  # Raw survey data file (input to entire pipeline)
+  raw_survey_data_path: "static/inputs/vietnam_responses_survey_data.json"
+
+output_settings:
+  # Base output directory (timestamped subdirectory will be created)
+  base_directory: "static/outputs"
+  # Preserve all intermediate files
+  keep_intermediates: true
+  # Output organization
+  organize_by_step: true
+
+# Pipeline Processing Settings
+pipeline_settings:
+  # Progress reporting
+  show_progress: true
+  # Error handling
+  fail_fast: true
+  # Logging level
+  log_level: "INFO"
+
+# Module-Specific Settings (extracted from original run configs)
+qualitative_extraction:
+  # Settings for qualitative data extraction
+  # (extracted from qualitative extractor parameters)
+  include_summary_report: true
+
+survey_classification:
+  # Settings for survey classification (from main_config.yaml)
+  mode: "full-pipeline"
+  sample_size: 100
+  confidence_threshold: 0.7
+  max_categories_per_response: 3
+  # Debug settings for faster testing
+  debug:
+    enabled: true
+    max_responses_per_stakeholder: 15
+    max_questions: null
+    stakeholder_filter: []
+    random_seed: 7
+
+proposal_generation:
+  # Settings for proposal generation (from run_config.yaml)
+  processing_options:
+    university_name: "Survey Analysis"
+    survey_format_notes: "Standard format"
+    focus_areas: []
+  json_formatting:
+    indent: 2
+    ensure_ascii: false
+
+# # System Config References (unchanged - modules load their own)
+# system_configs:
+#   survey_classifier: "202506 - Survey Classifier/main_config.yaml"
+#   proposal_generation_system: "202507 - Proposal Generation/src/config/system_config.yaml"

@@ -1,0 +1,23 @@
+# System Configuration for Survey Classifier System
+# Processing, validation, and model-specific settings
+
+models:
+  defaults:
+    taxonomy: "gpt-4.1" # "gpt-4o"
+    classification: "gpt-4.1-nano" # "gpt-4o-mini"
+  settings:
+    temperature: 0
+    response_format: {"type": "json_object"}
+
+processing:
+  concurrent:
+    max_workers: 15
+    max_retries: 3
+    retry_delay: 1.0
+
+validation:
+  taxonomy:
+    min_categories: 2
+    max_categories: 15
+  response_classification:
+    validate_taxonomy_membership: true

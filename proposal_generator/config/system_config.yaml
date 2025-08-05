@@ -1,0 +1,46 @@
+# System Configuration for University AI Readiness Proposal Generation System
+# Based on PRD section 7.1 - System Configuration Categories
+
+# LLM Settings (PRD section 7.1)
+llm_settings:
+  model: "gpt-4.1"  # Default model for all processing steps
+  temperature: 0.2  # Low temperature for consistent analytical output
+  max_tokens: 16000  # Token limit for optimal analytical output
+  timeout: 180  # API timeout in seconds
+  
+# Retry and Error Handling (PRD section 7.1)
+retry_settings:
+  max_retries_per_step: 2  # Maximum retries per module
+  max_total_retries: 3     # Maximum total retries across all steps
+  base_delay: 1.0          # Base delay for exponential backoff (seconds)
+  max_delay: 30.0          # Maximum delay between retries (seconds)
+
+# Validation Framework (PRD section 6)
+validation_settings:
+  # Step 1 (Analysis) content thresholds
+  step1_validation:
+    section_a_min_chars: 500  # Sectional Analysis minimum
+    section_b_min_chars: 300  # Stakeholder Perspective minimum
+    section_c_strengths_min_chars: 200  # Institutional Strengths minimum
+    section_c_weaknesses_min_chars: 200  # Critical Weaknesses minimum
+  
+  # Step 2 (Profile) requirements
+  step2_validation:
+    min_key_strengths: 5      # Minimum strengths required
+    min_development_areas: 5  # Minimum development areas required
+    min_insights_per_item: 3  # Minimum insights per strength/area
+    min_supporting_data_per_item: 3  # Minimum supporting data per item
+  
+  # Step 3 (Proposal) requirements  
+  step3_validation:
+    required_stakeholder_groups: 3  # Exactly 3 groups required
+    min_platform_solutions: 4       # Minimum platform solutions
+    min_identified_needs_per_group: 5  # Minimum needs per stakeholder
+    min_identified_needs_per_solution: 3  # Minimum needs per solution
+    required_implementation_phases: 3    # Exactly 3 phases required
+
+# File Processing Options (PRD section 7.1)
+file_processing:
+  max_file_size_mb: 50      # Maximum input file size
+  text_encoding: "utf-8"    # Default text encoding
+  save_intermediates: true  # Save intermediate results for debugging
