@@ -37,9 +37,9 @@ survey_classification:
   max_categories_per_response: 3
   # Debug settings for faster testing
   debug:
-    enabled: true
-    max_responses_per_stakeholder: 15
-    max_questions: null
+    enabled: false
+    max_responses_per_stakeholder: 5
+    max_questions: 2
     stakeholder_filter: []
     random_seed: 7
 
