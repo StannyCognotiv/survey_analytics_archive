@@ -2,6 +2,8 @@
 
 # Web API Framework
 flask==3.1.1
+uvicorn==0.35.0
+fastapi==0.116.1
 
 # Core LLM and AI Dependencies
 openai==1.78.1

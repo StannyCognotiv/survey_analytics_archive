@@ -1,0 +1,10 @@
+services:
+  app:
+    container_name: ai-survey-analytics
+    build: .
+    #    volumes:
+    #      - .:/app
+    ports:
+      - "8006:8000"
+    env_file:
+      - .env
