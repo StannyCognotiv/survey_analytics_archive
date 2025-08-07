@@ -19,7 +19,7 @@ numpy==2.2.6
 matplotlib==3.10.3
 
 # Configuration Management
-PyYAML==5.4.1
+PyYAML==6.0.2
 python-dotenv==1.1.0
 
 # Progress Tracking
