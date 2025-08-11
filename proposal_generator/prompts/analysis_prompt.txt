@@ -92,6 +92,7 @@ For each insight, support with:
 - Reference specific survey questions or sections when citing evidence
 - Include response rates and sample sizes for context
 
+**LANGUAGE REQUIREMENT**: All output must be provided in English regardless of the language used in the input survey data.
 
 # EXAMPLE OUTPUT STRUCTURE
 The following demonstrates the expected format with one sample per category. Extract every significant findings in your actual analysis:
@@ -161,6 +162,7 @@ The following demonstrates the expected format with one sample per category. Ext
 ```
 
 # CRITICAL INSTRUCTIONS
+- Ensure all analysis output is provided in English, regardless of input language
 - Extract EVERY significant insights - No artificial limits on number of patterns or challenges
 - Prioritize by importance - Most critical institutional insights first
 - Do not hardcode sections or stakeholders - Dynamically identify them from the provided data
