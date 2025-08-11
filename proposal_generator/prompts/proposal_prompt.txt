@@ -182,6 +182,8 @@ Used in both Transformation Needs and AI Platform Solutions sections:
 - **Implementation Realism**: Align solution complexity with institutional capacity and constraints
 - **Measurement Feasibility**: Confirm success metrics can be tracked without extensive additional systems
 
+**LANGUAGE REQUIREMENT**: All output must be provided in English regardless of the language used in the input survey data.
+
 
 # WRITING GUIDELINES
 ## JSON Format Requirements
@@ -311,9 +313,12 @@ Structure: Output must be valid JSON with the following root structure:
 # INSTITUTIONAL SURVEY INSIGHTS
 {profile_data}
 
-# CRITICAL REQUIREMENTS
+
+# CRITICAL INSTRUCTIONS
+- Ensure all analysis output is provided in English, regardless of input language
 - Valid JSON Structure: Verify proper syntax, escaped quotes, no trailing commas, and complete nested structures
 - Professional Quality: Executive-ready content demonstrating analytical expertise and institutional understanding
 - Evidence Integration: Every solution component must trace to specific analysis findings with embedded evidence using the Identified Needs Format
 - Practical Implementation: All recommendations must be achievable with reasonable resources and timelines
 - Analysis-Based Solutions: Use ONLY information from provided analysis - create no new insights or external data
+- **REMINDER**: Ensure all proposal output is provided in English, regardless of input language

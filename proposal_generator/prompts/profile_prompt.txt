@@ -132,6 +132,9 @@ JSON Structure:
 - No unsupported assertions beyond provided analysis
 
 
+**LANGUAGE REQUIREMENT**: All output must be provided in English regardless of the language used in the input survey data.
+
+
 # WRITING GUIDELINES
 
 ## JSON Format Requirements
@@ -252,10 +255,12 @@ The following examples demonstrate the expected JSON structure and format. Use t
 # SURVEY ANALYSIS INPUT
 {initial_analysis}
 
-# CRITICAL SUCCESS FACTORS
-1. Analysis-Based Only: Use ONLY information from provided survey analysis - create no new insights or data
-2. Valid JSON Format: Ensure proper JSON syntax with required structure and minimum elements
-3. Appropriate Scope: Extract 5-6 strengths and 5-6 development areas based on analysis significance
-4. Evidence Traceability: Every finding must trace to specific analysis section or data point
-5. Executive Accessibility: Professional content suitable for leadership consumption with important insights backed by relevant data
-6. Strategic Focus: Prioritize most significant AI readiness insights from analysis
+
+# CRITICAL INSTRUCTIONS
+- Ensure all analysis output is provided in English, regardless of input language
+- Analysis-Based Only: Use ONLY information from provided survey analysis - create no new insights or data
+- Valid JSON Format: Ensure proper JSON syntax with required structure and minimum elements
+- Appropriate Scope: Extract 5-6 strengths and 5-6 development areas based on analysis significance
+- Evidence Traceability: Every finding must trace to specific analysis section or data point
+- Executive Accessibility: Professional content suitable for leadership consumption with important insights backed by relevant data
+- Strategic Focus: Prioritize most significant AI readiness insights from analysis

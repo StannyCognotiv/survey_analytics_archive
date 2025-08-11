@@ -30,6 +30,8 @@ TAXONOMY SPECIFICATIONS:
 - Scalable Design: Can accommodate new responses without major restructuring
 - Do NOT include category for unclear responses, those will be handled separately
 
+# LANGUAGE REQUIREMENT: IMPORTANT - All taxonomy categories and output must be in English, regardless of the language of the input survey responses.
+
 # INPUTS
 Survey Question: {question}
 
@@ -52,48 +54,8 @@ Focus on creating a clean, two-tiered hierarchy that provides both high-level ov
 - IMPORTANT: Mutually exclusive categories with clear boundaries
 - Balanced Granularity: specificity vs practical usability
 - Comprehensive Coverage: accommodate response themes within and beyond this sample
+- All outputs in English
 """
-
-# TAXONOMY_GENERATION_PROMPT = """You are an expert at analyzing open-ended survey responses and creating two-tiered hierarchical taxonomies for systematic classification.
-
-# Given the following survey question and a representative sample of responses, create a comprehensive two-tiered taxonomy that captures the full spectrum of possible response themes.
-
-# Survey Question: {question}
-
-# Sample Responses:
-# {responses}
-
-# ANALYSIS APPROACH:
-# 1. Identify Core Themes: Look for recurring concepts, concerns, suggestions, and sentiments
-# 2. Group by Intent: Cluster responses by what respondents are trying to communicate
-# 3. Balance Granularity: Categories should be specific enough to be meaningful but broad enough to handle variation
-# 4. Consider Response Diversity: Account for different ways people express similar ideas
-
-# TAXONOMY REQUIREMENTS:
-# - Two-Tiered Structure: Create high-level categories (Tier 1) with specific subcategories (Tier 2)
-# - Tier 1 Categories: 4-8 broad thematic areas for concise reporting and high-level analysis
-# - Tier 2 Categories: 2-5 specific subcategories under each Tier 1 for detailed analysis
-# - Comprehensive Coverage: Must handle responses beyond this sample
-# - Clear Hierarchy: Tier 2 categories should logically belong to their Tier 1 parent
-# - Actionable Categories: Each category should be useful for analysis and decision-making
-# - Scalable Design: Can accommodate new responses without major restructuring
-
-# Return your taxonomy as a JSON object with this structure:
-# {{
-#   "taxonomy": [
-#     {{"tier1": "Budget Constraints", "tier2": "Initial Investment Costs"}},
-#     {{"tier1": "Budget Constraints", "tier2": "Ongoing Funding Needs"}},
-#     {{"tier1": "Budget Constraints", "tier2": "Limited Innovation Budget"}},
-#     {{"tier1": "Strategic Planning", "tier2": "Unified AI Strategy"}},
-#     {{"tier1": "Strategic Planning", "tier2": "Vision Clarity Issues"}},
-#     {{"tier1": "Strategic Planning", "tier2": "Departmental Alignment"}},
-#     {{"tier1": "Resource Constraints", "tier2": "Staff Limitations"}},
-#     {{"tier1": "Resource Constraints", "tier2": "Infrastructure Gaps"}},
-#     {{"tier1": "Resource Constraints", "tier2": "Technical Expertise"}}
-#   ]
-# }}
-
-# Focus on creating a clean, two-tiered hierarchy that provides both high-level overview (Tier 1) and detailed analysis (Tier 2) capabilities."""
 
 # =============================================================================
 # CLASSIFICATION PROMPT
@@ -142,6 +104,8 @@ Set needs_human_review = true when:
 - **0.3-0.4:** Requires significant stretching to fit
 - **0.1-0.2:** Poor match, doesn't really belong
 
+# LANGUAGE REQUIREMENT: IMPORTANT - All classification output, including categories, rationales, and review reasons, must be in English regardless of the language of the input survey response.
+
 ## OUTPUT FORMAT
 
 ```json
@@ -162,19 +126,20 @@ Set needs_human_review = true when:
 
 ---
 
-## CRITICAL REMINDERS
-- Single classification is the norm, use multi-classification only if the response has 2+ substantial, distinct themes with each ≥ 0.8 confidence
-- Quote specific response content in rationale
-- ONLY use provided taxonomy
-
----
-
 # INPUTS
 ## Survey Question: {question}
 ## Response to Classify: {response}
 
 ## Available Categories:
 {taxonomy}
+
+---
+
+## CRITICAL REMINDERS
+- Single classification is the norm, use multi-classification only if the response has 2+ substantial, distinct themes with each ≥ 0.8 confidence
+- Quote specific response content in rationale
+- ONLY use provided taxonomy
+- All outputs in English
 
 Classify this response following the steps above."""
 
