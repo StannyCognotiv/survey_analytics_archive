@@ -38,7 +38,7 @@ class AnalysisInputProcessor:
         
     def format_inputs_for_analysis(self, survey_file_path: str, 
                                   quantitative_data_path: str, 
-                                  qualitative_analysis_path: str) -> str:
+                                  qualitative_analysis_path: str) -> Dict[str, str]:
         """
         Main processing pipeline to format inputs for analysis module
         
@@ -48,7 +48,7 @@ class AnalysisInputProcessor:
             qualitative_analysis_path: Path to qualitative analysis JSON
             
         Returns:
-            Complete formatted survey data as single string for analysis prompt
+            Dict mapping topic names to formatted survey data for topic-based analysis
         """
         logger.info("Starting survey data processing for analysis module")
         
@@ -68,12 +68,12 @@ class AnalysisInputProcessor:
         logger.info("Phase 3: Text Analysis Integration")
         integrated_analysis = self._integrate_text_analysis(statistics, text_analysis)
         
-        # Phase 4: Generate Complete Formatted Report
-        logger.info("Phase 4: Generate Complete Formatted Report")
-        complete_formatted_report = self._generate_markdown_report(integrated_analysis, survey_data, text_analysis)
+        # Phase 4: Generate Topic-Based Formatted Reports
+        logger.info("Phase 4: Generate Topic-Based Formatted Reports")
+        topic_reports = self._generate_topic_based_reports(integrated_analysis, survey_data, text_analysis)
         
         logger.info("Survey data processing for analysis completed")
-        return complete_formatted_report
+        return topic_reports
     
     def _load_json_file(self, file_path: str) -> Dict:
         """Load JSON file with error handling"""
@@ -449,23 +449,6 @@ class AnalysisInputProcessor:
         else:
             return question_type.replace('_', ' ').title()
     
-    def _generate_numerical_scale_responses_section(self, integrated_data: Dict) -> str:
-        """Generate Numerical Scale Responses section"""
-        
-        stakeholder_breakdown = integrated_data['stakeholder_breakdown']
-        
-        markdown = ["# Numerical Scale Responses", "", "## Stakeholder Breakdown Analysis"]
-        
-        for stakeholder, data in sorted(stakeholder_breakdown.items()):
-            sample_size = data['sample_size']
-            topic_means = data['topic_means']
-            
-            markdown.extend(["", f"### {stakeholder} Stakeholder Group (n={sample_size})"])
-            
-            for topic, mean_score in sorted(topic_means.items()):
-                markdown.append(f"- {topic}: {mean_score:.3f}/5.0")
-        
-        return '\n'.join(markdown)
     
     def _generate_complete_topic_analysis(self, integrated_data: Dict) -> str:
         """Generate complete topic analysis including open-ended responses"""
@@ -573,26 +556,26 @@ class AnalysisInputProcessor:
         
         return markdown
     
-    def _generate_markdown_report(self, integrated_data: Dict, survey_data: Dict, text_analysis: Dict) -> str:
-        """Generate comprehensive markdown report"""
+    def _generate_topic_based_reports(self, integrated_data: Dict, survey_data: Dict, text_analysis: Dict) -> Dict[str, str]:
+        """Generate topic-based reports for analysis"""
         
-        markdown_parts = []
+        # Generate common sections
+        survey_questions = self._generate_survey_questions_section(integrated_data, survey_data)
+        data_section = self._generate_data_section(integrated_data)
         
-        # Generate Survey Questions section
-        markdown_parts.append(self._generate_survey_questions_section(integrated_data, survey_data))
-        
-        # Generate Data section
-        markdown_parts.append(self._generate_data_section(integrated_data))
-        
-        # Generate Numerical Scale Responses section
-        markdown_parts.append(self._generate_numerical_scale_responses_section(integrated_data))
-        
-        # Generate Topic sections
+        topic_reports = {}
         topics = self._get_topics_from_data(integrated_data)
-        for i, topic in enumerate(topics, 1):
-            markdown_parts.append(self._generate_topic_section(topic, i, integrated_data))
         
-        return '\n\n'.join(markdown_parts)
+        for i, topic in enumerate(topics, 1):
+            # Each topic gets: Survey Questions + Data + Topic Section
+            topic_markdown_parts = [
+                survey_questions,
+                data_section,
+                self._generate_topic_section(topic, i, integrated_data)
+            ]
+            topic_reports[topic] = '\n\n'.join(topic_markdown_parts)
+        
+        return topic_reports
     
     def _generate_data_section(self, integrated_data: Dict) -> str:
         """Generate Data section of markdown (Overall Statistics only)"""
@@ -631,6 +614,18 @@ class AnalysisInputProcessor:
         
         if topic in integrated_data.get('detailed_stats', {}):
             stakeholder_groups.update(integrated_data['detailed_stats'][topic].keys())
+        
+        # Add topic-level stakeholder breakdown scores
+        stakeholder_breakdown = integrated_data.get('stakeholder_breakdown', {})
+        if stakeholder_breakdown:
+            markdown.extend(["", "## Topic Scores by Stakeholder"])
+            for stakeholder in sorted(stakeholder_groups):
+                if stakeholder in stakeholder_breakdown:
+                    topic_means = stakeholder_breakdown[stakeholder].get('topic_means', {})
+                    sample_size = stakeholder_breakdown[stakeholder].get('sample_size', 0)
+                    if topic in topic_means:
+                        score = topic_means[topic]
+                        markdown.append(f"- {stakeholder} Score: {score:.3f}/5.0 (n={sample_size})")
         
         # Generate section for each stakeholder group
         for stakeholder in sorted(stakeholder_groups):

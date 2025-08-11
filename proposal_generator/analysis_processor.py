@@ -7,7 +7,7 @@ Based on PRD section 3.1 (Analysis Module) and 6.1 (Step 1 Validation)
 import logging
 from typing import Dict, Any, Tuple
 from langchain_openai import ChatOpenAI
-from .prompts.analysis_prompt import format_analysis_prompt
+from .prompts.analysis_prompt import format_topic_analysis_prompt
 from .input_data_processor import AnalysisInputProcessor
 
 
@@ -26,41 +26,26 @@ def process_analysis_step(shared_state, system_config: Dict[str, Any]) -> str:
     logging.info("Starting Step 1: Analysis Module")
     
     try:
-        # Use analysis input processor to prepare data for analysis
+        # Use analysis input processor to prepare data for analysis (now returns dict by topic)
         input_processor = AnalysisInputProcessor()
-        complete_formatted_survey_data = input_processor.format_inputs_for_analysis(
+        topic_data_dict = input_processor.format_inputs_for_analysis(
             shared_state.input_files.survey_instrument_path,
             shared_state.input_files.quantitative_data_path,
             shared_state.input_files.qualitative_analysis_path
         )
         
-        # Store complete formatted survey data in shared state
-        shared_state.processed_content.complete_formatted_survey_data = complete_formatted_survey_data
+        # Store topic data in shared state for backward compatibility
+        shared_state.processed_content.complete_formatted_survey_data = topic_data_dict
         
-        # Format the analysis prompt with complete survey data
-        analysis_prompt = format_analysis_prompt(complete_formatted_survey_data)
+        # Process each topic separately with validation
+        topic_analyses = []
+        for topic, topic_markdown in topic_data_dict.items():
+            logging.info(f"Processing topic: {topic}")
+            topic_analysis = process_topic_analysis(topic_markdown, system_config, topic)
+            topic_analyses.append(topic_analysis)
         
-        # Initialize LLM with system configuration
-        llm = ChatOpenAI(
-            model=system_config['llm_settings']['model'],
-            temperature=system_config['llm_settings']['temperature'],
-            max_tokens=system_config['llm_settings']['max_tokens'],
-            timeout=system_config['llm_settings']['timeout']
-        )
-        
-        # Execute LLM call
-        logging.info("Executing LLM call for analysis generation")
-        response = llm.invoke(analysis_prompt)
-        analysis_output = response.content
-        
-        # Validate analysis output
-        validation_passed, validation_error = _validate_analysis_output(
-            analysis_output, 
-            system_config['validation_settings']['step1_validation']
-        )
-        
-        if not validation_passed:
-            raise ValueError(f"Analysis validation failed: {validation_error}")
+        # Concatenate all topic analyses
+        analysis_output = _concatenate_topic_analyses(topic_analyses)
         
         logging.info("Step 1 analysis completed successfully")
         return analysis_output
@@ -71,44 +56,136 @@ def process_analysis_step(shared_state, system_config: Dict[str, Any]) -> str:
         raise ValueError(error_message)
 
 
-def _validate_analysis_output(analysis_output: str, validation_config: Dict[str, Any]) -> Tuple[bool, str]:
+def process_topic_analysis(topic_markdown: str, system_config: Dict[str, Any], topic_name: str = "Unknown") -> str:
     """
-    Single responsibility: Validate Step 1 analysis output structure and content
-    Based on PRD section 6.1 - Step 1 (Analysis) Validation
+    Process analysis for a single topic with validation
+    
+    Args:
+        topic_markdown: Formatted markdown data for single topic
+        system_config: System configuration for LLM
+        topic_name: Name of the topic being processed (for validation error messages)
+        
+    Returns:
+        Analysis output for the topic
+    """
+    try:
+        # Format the topic analysis prompt
+        analysis_prompt = format_topic_analysis_prompt(topic_markdown)
+        
+        # Initialize LLM with system configuration
+        llm = ChatOpenAI(
+            model=system_config['llm_settings']['model'],
+            temperature=system_config['llm_settings']['temperature'],
+            max_tokens=system_config['llm_settings']['max_tokens'],
+            timeout=system_config['llm_settings']['timeout']
+        )
+        
+        # Execute LLM call
+        logging.info(f"Executing LLM call for topic analysis generation: {topic_name}")
+        response = llm.invoke(analysis_prompt)
+        topic_analysis = response.content
+        
+        # # Debug logging: Print the actual LLM output
+        # logging.info(f"=== DEBUG: Topic Analysis Output for '{topic_name}' ===")
+        # logging.info(f"Output length: {len(topic_analysis)} characters")
+        # logging.info("First 1000 characters:")
+        # logging.info(topic_analysis[:1000])
+        # logging.info("=== END DEBUG OUTPUT ===")
+        
+        # # Validate the topic analysis output
+        # logging.info(f"Starting validation for topic: {topic_name}")
+
+        validation_passed, validation_error = _validate_topic_analysis(
+            topic_analysis, 
+            system_config['validation_settings']['topic_validation']
+        )
+        
+        if not validation_passed:
+            raise ValueError(f"Topic analysis validation failed: {validation_error}")
+        
+        logging.info(f"Topic analysis completed and validated successfully: {topic_name}")
+        return topic_analysis
+        
+    except Exception as e:
+        error_message = f"Topic analysis failed for '{topic_name}': {str(e)}"
+        logging.error(error_message)
+        raise ValueError(error_message)
+
+
+def _concatenate_topic_analyses(topic_analyses: list) -> str:
+    """
+    Concatenate multiple topic analyses into final report
+    
+    Args:
+        topic_analyses: List of topic analysis strings
+        
+    Returns:
+        Combined analysis report
+    """
+    if not topic_analyses:
+        return ""
+    
+    return '\n\n---\n\n'.join(topic_analyses)
+
+
+def _validate_topic_analysis(topic_analysis: str, validation_config: Dict[str, Any]) -> Tuple[bool, str]:
+    """
+    Single responsibility: Validate individual topic analysis output structure and content
+    Based on per-topic analysis structure from analysis_topic_prompt.txt
     
     Structure Requirements:
-    - Section A present: "Sectional Analysis" with institutional patterns and challenges
-    - Section B present: "Stakeholder Perspective Analysis" with group-specific insights  
-    - Section C present: "Institutional Strengths" with evidence-based assessment
-    - Section C present: "Critical Weaknesses" with systematic barrier identification
+    - Section A present: "Topic Analysis" with institutional patterns and challenges for this topic
+    - Section B present: "Stakeholder Perspective Analysis" with stakeholder-specific insights for this topic
     
     Content Thresholds:
-    - Section A: Minimum 500 characters (comprehensive analysis coverage)
-    - Section B: Minimum 300 characters (stakeholder differentiation)  
-    - Section C Strengths: Minimum 200 characters (meaningful strength identification)
-    - Section C Weaknesses: Minimum 200 characters (critical gap analysis)
+    - Section A: Minimum characters for comprehensive topic analysis coverage
+    - Section B: Minimum characters for stakeholder differentiation within topic
     """
     
     try:
-        # Extract all sections sequentially
-        sections = _extract_sections_sequentially(analysis_output)
+        # # Debug: Log what we're looking for vs what we have
+        # logging.info(f"=== VALIDATION DEBUG ===")
+        # logging.info(f"Looking for: '## A. Topic Analysis'")
+        # logging.info(f"Looking for: '## B. Stakeholder Perspective Analysis'")
         
-        # Validate each required section
-        validation_map = {
-            "A": ("## A. Sectional Analysis", validation_config["section_a_min_chars"]),
-            "B": ("## B. Stakeholder Perspective Analysis", validation_config["section_b_min_chars"]),
-            "Strengths": ("### Institutional Strengths", validation_config["section_c_strengths_min_chars"]),
-            "Weaknesses": ("### Critical Weaknesses", validation_config["section_c_weaknesses_min_chars"])
-        }
+        # Find required sections in the topic analysis
+        a_start = topic_analysis.find("# A. Topic Analysis")
+        b_start = topic_analysis.find("# B. Stakeholder Perspective Analysis")
         
-        for section_key, (section_name, min_chars) in validation_map.items():
-            if section_key not in sections or not sections[section_key]:
-                return False, f"Missing required section: {section_name}"
-            
-            # Remove section header from content for length calculation
-            content = _remove_section_header(sections[section_key])
-            if len(content) < min_chars:
-                return False, f"Section {section_name} too short: {len(content)} chars (minimum: {min_chars})"
+        # logging.info(f"Section A found at position: {a_start}")
+        # logging.info(f"Section B found at position: {b_start}")
+        
+        # # Log first few lines to see actual structure
+        # lines = topic_analysis.split('\n')[:10]
+        # logging.info("First 10 lines of output:")
+        # for i, line in enumerate(lines):
+        #     logging.info(f"Line {i+1}: {repr(line)}")
+        # logging.info(f"=== END VALIDATION DEBUG ===")
+        
+        # Validate Section A presence and content
+        if a_start == -1:
+            return False, "Missing required section: # A. Topic Analysis"
+        
+        # Extract Section A content (from A start to B start, or end if B missing)
+        a_end = b_start if b_start != -1 else len(topic_analysis)
+        section_a_content = topic_analysis[a_start:a_end].strip()
+        
+        # Remove section header for length calculation
+        a_content_only = _remove_section_header(section_a_content)
+        if len(a_content_only) < validation_config["topic_a_min_chars"]:
+            return False, f"Section A too short: {len(a_content_only)} chars (minimum: {validation_config['topic_a_min_chars']})"
+        
+        # Validate Section B presence and content
+        if b_start == -1:
+            return False, "Missing required section: # B. Stakeholder Perspective Analysis"
+        
+        # Extract Section B content (from B start to end)
+        section_b_content = topic_analysis[b_start:].strip()
+        
+        # Remove section header for length calculation
+        b_content_only = _remove_section_header(section_b_content)
+        if len(b_content_only) < validation_config["topic_b_min_chars"]:
+            return False, f"Section B too short: {len(b_content_only)} chars (minimum: {validation_config['topic_b_min_chars']})"
         
         return True, ""
         
@@ -116,40 +193,6 @@ def _validate_analysis_output(analysis_output: str, validation_config: Dict[str,
         return False, f"Validation error: {str(e)}"
 
 
-def _extract_sections_sequentially(analysis_output: str) -> Dict[str, str]:
-    """
-    Single responsibility: Extract all sections in their expected sequential order
-    Simplicity first: Leverages known section order for reliable boundary detection
-    """
-    sections = {}
-    
-    # Find all section start positions
-    a_start = analysis_output.find("## A. Sectional Analysis")
-    b_start = analysis_output.find("## B. Stakeholder Perspective Analysis") 
-    c_start = analysis_output.find("## C. Overall Assessment")
-    strengths_start = analysis_output.find("### Institutional Strengths")
-    weaknesses_start = analysis_output.find("### Critical Weaknesses")
-    
-    # Extract Section A (from A start to B start, or end if B missing)
-    if a_start != -1:
-        a_end = b_start if b_start != -1 else len(analysis_output)
-        sections["A"] = analysis_output[a_start:a_end].strip()
-    
-    # Extract Section B (from B start to C start, or end if C missing)  
-    if b_start != -1:
-        b_end = c_start if c_start != -1 else len(analysis_output)
-        sections["B"] = analysis_output[b_start:b_end].strip()
-    
-    # Extract Strengths (from Strengths start to Weaknesses start, or end)
-    if strengths_start != -1:
-        strengths_end = weaknesses_start if weaknesses_start != -1 else len(analysis_output)
-        sections["Strengths"] = analysis_output[strengths_start:strengths_end].strip()
-    
-    # Extract Weaknesses (from Weaknesses start to end)
-    if weaknesses_start != -1:
-        sections["Weaknesses"] = analysis_output[weaknesses_start:].strip()
-    
-    return sections
 
 
 def _remove_section_header(section_text: str) -> str:

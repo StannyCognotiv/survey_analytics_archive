@@ -4,7 +4,7 @@
 # Input/Output Settings
 input_settings:
   # Raw survey data file (input to entire pipeline)
-  raw_survey_data_path: "static/inputs/vietnam_responses_survey_data.json"
+  raw_survey_data_path: "static/inputs/vietnamese_survey_data.json"
 
 output_settings:
   # Base output directory (timestamped subdirectory will be created)
