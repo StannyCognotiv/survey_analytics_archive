@@ -17,12 +17,10 @@ retry_settings:
 
 # Validation Framework (PRD section 6)
 validation_settings:
-  # Step 1 (Analysis) content thresholds
-  step1_validation:
-    section_a_min_chars: 500  # Sectional Analysis minimum
-    section_b_min_chars: 300  # Stakeholder Perspective minimum
-    section_c_strengths_min_chars: 200  # Institutional Strengths minimum
-    section_c_weaknesses_min_chars: 200  # Critical Weaknesses minimum
+  # Step 1 (Analysis) per-topic validation thresholds
+  topic_validation:
+    topic_a_min_chars: 300  # Topic Analysis minimum per topic
+    topic_b_min_chars: 200  # Stakeholder Perspective Analysis minimum per topic
   
   # Step 2 (Profile) requirements
   step2_validation:
