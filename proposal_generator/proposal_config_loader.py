@@ -64,11 +64,17 @@ def load_run_config(run_config_path: str) -> Dict[str, Any]:
         
         # Validate that input file paths are specified
         input_files = config['input_files']
-        required_inputs = ['survey_instrument_path', 'quantitative_data_path', 'qualitative_analysis_path']
+        required_inputs = ['quantitative_data_path']
+        optional_inputs = ['qualitative_analysis_path']
         
         for input_key in required_inputs:
             if input_key not in input_files or not input_files[input_key]:
                 raise ValueError(f"Missing required input file path: {input_key}")
+        
+        # Optional inputs can be None
+        for input_key in optional_inputs:
+            if input_key not in input_files:
+                input_files[input_key] = None
         
         return config
         
@@ -102,6 +108,10 @@ def validate_input_files(run_config: Dict[str, Any]) -> None:
     input_files = run_config['input_files']
     
     for file_key, file_path in input_files.items():
+        # Skip validation for qualitative_analysis_path if it's None (quantitative-only mode)
+        if file_key == 'qualitative_analysis_path' and file_path is None:
+            continue
+            
         file_path_obj = Path(file_path)
         
         if not file_path_obj.exists():

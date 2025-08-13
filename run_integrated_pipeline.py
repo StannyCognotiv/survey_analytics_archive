@@ -14,11 +14,13 @@ import os
 import sys
 import time
 import yaml
+import json
 import argparse
 from datetime import datetime
 from typing import Dict, Any, Optional
 from pathlib import Path
 from dotenv import load_dotenv
+from collections import defaultdict
 
 # Load environment variables early for the entire pipeline
 load_dotenv()
@@ -27,6 +29,55 @@ load_dotenv()
 from survey_classifier import run_survey_classification
 from proposal_generator import run_proposal_generation
 from proposal_generator.qualitative_data_extractor import extract_qualitative_data
+
+
+def detect_open_text_questions(survey_data_path: str) -> Dict[str, Any]:
+    """
+    Detect presence of open-text questions in survey data
+    
+    Returns:
+        {
+            "has_open_text_questions": bool,
+            "open_text_count": int,
+            "total_unique_questions": int,
+            "question_type_distribution": {"likert_scale": 45, "multiple_choice": 3, "open_text": 0}
+        }
+    """
+    try:
+        with open(survey_data_path, 'r', encoding='utf-8') as f:
+            survey_data = json.load(f)
+        
+        # Count unique questions by question_id and question_type
+        unique_questions = set()
+        for response in survey_data.get('responses', []):
+            for question in response.get('survey_responses', []):
+                question_id = question.get('question_id', '')
+                question_type = question.get('question_type', '')
+                unique_questions.add((question_id, question_type))
+        
+        # Analyze question type distribution
+        question_type_distribution = defaultdict(int)
+        open_text_count = 0
+        for question_id, question_type in unique_questions:
+            question_type_distribution[question_type] += 1
+            if question_type == 'open_text':
+                open_text_count += 1
+        
+        return {
+            "has_open_text_questions": open_text_count > 0,
+            "open_text_count": open_text_count,
+            "total_unique_questions": len(unique_questions),
+            "question_type_distribution": dict(question_type_distribution)
+        }
+    except Exception as e:
+        print(f"❌ Error detecting question types: {e}")
+        return {
+            "has_open_text_questions": False,
+            "open_text_count": 0,
+            "total_unique_questions": 0,
+            "question_type_distribution": {},
+            "error": str(e)
+        }
 
 
 def load_pipeline_config(config_path: str = "pipeline_run_config.yaml") -> Dict[str, Any]:
@@ -148,80 +199,131 @@ def run_integrated_pipeline(
             "steps_completed": 0
         }
         
-        print("\n" + "=" * 60)
-        print("STEP 1: Qualitative Data Extraction")
-        print("=" * 60)
-        
-        # Step 1: Extract qualitative data
-        extracted_data_path = os.path.join(output_dir, "extracted_data", "qualitative_data.json")
-        extraction_result = extract_qualitative_data(raw_survey_path, extracted_data_path)
-        
-        if not extraction_result.get("success", False):
+        # Add question type detection before Step 1
+        print("🔍 Analyzing survey question types...")
+        question_analysis = detect_open_text_questions(raw_survey_path)
+        print(f"   - Total unique questions: {question_analysis['total_unique_questions']}")
+        print(f"   - Open-text questions: {question_analysis['open_text_count']}")
+        print(f"   - Question types: {question_analysis['question_type_distribution']}")
+
+        has_open_text = question_analysis["has_open_text_questions"]
+
+        if has_open_text:
+            # Original 3-step pipeline for surveys with open-text questions
+            print("\n📝 Survey contains open-text questions - executing full pipeline")
+            
+            print("\n" + "=" * 60)
+            print("STEP 1: Qualitative Data Extraction")
+            print("=" * 60)
+            
+            # Step 1: Extract qualitative data
+            extracted_data_path = os.path.join(output_dir, "extracted_data", "qualitative_data.json")
+            extraction_result = extract_qualitative_data(raw_survey_path, extracted_data_path)
+            
+            if not extraction_result.get("success", False):
+                pipeline_results["step_results"]["extraction"] = extraction_result
+                pipeline_results["error_message"] = f"Step 1 failed: {extraction_result.get('error_message', 'Unknown error')}"
+                return pipeline_results
+            
             pipeline_results["step_results"]["extraction"] = extraction_result
-            pipeline_results["error_message"] = f"Step 1 failed: {extraction_result.get('error_message', 'Unknown error')}"
-            return pipeline_results
-        
-        pipeline_results["step_results"]["extraction"] = extraction_result
-        pipeline_results["steps_completed"] += 1
-        print(f"✅ Step 1 completed successfully!")
-        
-        print("\n" + "=" * 60)
-        print("STEP 2: Survey Classification")
-        print("=" * 60)
-        
-        # Step 2: Run survey classification
-        classification_output_dir = os.path.join(output_dir, "classification_results")
-        classification_config_overrides = config.get('survey_classification', {})
-        
-        classification_result = run_survey_classification(
-            input_json_path=extracted_data_path,
-            output_dir=classification_output_dir,
-            config_overrides=classification_config_overrides
-        )
-        
-        if not classification_result.get("success", False):
+            pipeline_results["steps_completed"] += 1
+            print(f"✅ Step 1 completed successfully!")
+            
+            print("\n" + "=" * 60)
+            print("STEP 2: Survey Classification")
+            print("=" * 60)
+            
+            # Step 2: Run survey classification
+            classification_output_dir = os.path.join(output_dir, "classification_results")
+            classification_config_overrides = config.get('survey_classification', {})
+            
+            classification_result = run_survey_classification(
+                input_json_path=extracted_data_path,
+                output_dir=classification_output_dir,
+                config_overrides=classification_config_overrides
+            )
+            
+            if not classification_result.get("success", False):
+                pipeline_results["step_results"]["classification"] = classification_result
+                pipeline_results["error_message"] = f"Step 2 failed: {classification_result.get('error_message', 'Unknown error')}"
+                return pipeline_results
+            
             pipeline_results["step_results"]["classification"] = classification_result
-            pipeline_results["error_message"] = f"Step 2 failed: {classification_result.get('error_message', 'Unknown error')}"
-            return pipeline_results
-        
-        pipeline_results["step_results"]["classification"] = classification_result
-        pipeline_results["steps_completed"] += 1
-        print(f"✅ Step 2 completed successfully!")
-        
-        print("\n" + "=" * 60)
-        print("STEP 3: Proposal Generation")
-        print("=" * 60)
-        
-        # Step 3: Run proposal generation
-        proposal_output_dir = os.path.join(output_dir, "proposal_analysis")
-        classification_summary_path = classification_result.get("output_files", {}).get("classification_summary", "")
-        proposal_config_overrides = config.get('proposal_generation', {})
-        
-        proposal_result = run_proposal_generation(
-            survey_data_path=raw_survey_path,
-            classification_summary_path=classification_summary_path,
-            output_dir=proposal_output_dir,
-            config_overrides=proposal_config_overrides
-        )
-        
-        if not proposal_result.get("success", False):
+            pipeline_results["steps_completed"] += 1
+            print(f"✅ Step 2 completed successfully!")
+            
+            print("\n" + "=" * 60)
+            print("STEP 3: Proposal Generation")
+            print("=" * 60)
+            
+            # Step 3: Run proposal generation
+            proposal_output_dir = os.path.join(output_dir, "proposal_analysis")
+            classification_summary_path = classification_result.get("output_files", {}).get("classification_summary", "")
+            proposal_config_overrides = config.get('proposal_generation', {})
+            
+            proposal_result = run_proposal_generation(
+                quantitative_data_path=raw_survey_path,
+                classification_summary_path=classification_summary_path,
+                output_dir=proposal_output_dir,
+                config_overrides=proposal_config_overrides
+            )
+            
+            if not proposal_result.get("success", False):
+                pipeline_results["step_results"]["proposal_generation"] = proposal_result
+                pipeline_results["error_message"] = f"Step 3 failed: {proposal_result.get('error_message', 'Unknown error')}"
+                return pipeline_results
+            
             pipeline_results["step_results"]["proposal_generation"] = proposal_result
-            pipeline_results["error_message"] = f"Step 3 failed: {proposal_result.get('error_message', 'Unknown error')}"
-            return pipeline_results
-        
-        pipeline_results["step_results"]["proposal_generation"] = proposal_result
-        pipeline_results["steps_completed"] += 1
-        print(f"✅ Step 3 completed successfully!")
+            pipeline_results["steps_completed"] += 1
+            print(f"✅ Step 3 completed successfully!")
+            
+            # Collect final output paths for full pipeline
+            pipeline_results["final_outputs"] = {
+                "extracted_data": extracted_data_path,
+                "classification_summary": classification_summary_path,
+                "final_analysis": proposal_result.get("final_output", "")
+            }
+            
+        else:
+            # Quantitative-only pipeline
+            print("\n📊 Survey contains only quantitative questions - executing quantitative-only pipeline")
+            
+            print("\n" + "=" * 60)
+            print("STEP 1: Quantitative-Only Proposal Generation")
+            print("=" * 60)
+            
+            # Skip qualitative extraction and classification, go directly to proposal generation
+            proposal_output_dir = os.path.join(output_dir, "proposal_analysis")
+            proposal_config_overrides = config.get('proposal_generation', {})
+            
+            proposal_result = run_proposal_generation(
+                quantitative_data_path=raw_survey_path,
+                classification_summary_path=None,  # No classification data available
+                output_dir=proposal_output_dir,
+                config_overrides=proposal_config_overrides
+            )
+            
+            if not proposal_result.get("success", False):
+                pipeline_results["step_results"]["proposal_generation"] = proposal_result
+                pipeline_results["error_message"] = f"Quantitative analysis failed: {proposal_result.get('error_message', 'Unknown error')}"
+                return pipeline_results
+            
+            pipeline_results["step_results"]["proposal_generation"] = proposal_result
+            pipeline_results["steps_completed"] += 1
+            
+            # Collect final output paths for quantitative-only pipeline
+            pipeline_results["final_outputs"] = {
+                "extracted_data": "N/A - Quantitative only",
+                "classification_summary": "N/A - Quantitative only", 
+                "final_analysis": proposal_result.get("final_output", "")
+            }
+            print(f"✅ Quantitative-only analysis completed successfully!")
         
         # Mark pipeline as successful
         pipeline_results["success"] = True
         
-        # Collect final output paths
-        pipeline_results["final_outputs"] = {
-            "extracted_data": extracted_data_path,
-            "classification_summary": classification_summary_path,
-            "final_analysis": proposal_result.get("final_output", "")
-        }
+        # Add question analysis to pipeline metadata
+        pipeline_results["question_analysis"] = question_analysis
         
         # Save pipeline metadata
         total_duration = time.time() - start_time

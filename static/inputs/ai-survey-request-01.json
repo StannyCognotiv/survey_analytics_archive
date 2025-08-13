@@ -1,0 +1,971 @@
+{
+    "webhook_url": "https://survey-api.trainingdna.net/webhook/v1/callback",
+    "batch_metadata": {
+        "survey_id": "d0483434-1299-4f10-85e9-b5f389c7636f",
+        "university_id": "n/a",
+        "extraction_timestamp": "2025-08-12T12:57:49.176495Z",
+        "total_responses": 2,
+        "collection_period": {
+            "start_date": "2025-08-11",
+            "end_date": "2025-12-31"
+        }
+    },
+    "responses": [
+        {
+            "respondent_profile": {
+                "profile_id": "bd184c44-6d90-41ec-81cb-7242ac231bf2",
+                "stakeholder_group": "User Group A"
+            },
+            "survey_responses": [
+                {
+                    "question_id": "87f912f1-6fd8-4979-8ff3-fc61c7d361cb",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are employers invited to provide feedback on AI-related program quality or graduate readiness?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "7af2e923-03dc-479b-b49a-8fbeb72e8c9d",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Does the university collect data on employment outcomes for graduates of AI-enhanced programs?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a58460b4-62ca-48eb-8f64-6c58e554e029",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Is there internal capacity (people, tools, platforms) to support employer engagement and talent matching?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "90032a18-419b-4bef-9d21-a44d6037c708",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are institutional teams prepared to sustain AI-related collaboration beyond short-term projects?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "5e5aeaf2-20c1-4ecb-8cb6-4f89f5cbb77e",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Does the university have a system to coordinate AI-related partnerships with external organizations?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "15802133-6b8e-419e-a79f-ce6cdcf08fd1",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are AI-specific alumni and employer feedback loops used to inform curriculum updates?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a42107db-1a56-42bb-9041-94da94c94410",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are students placed in internships or field projects involving AI?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "59346b00-46ce-4cb4-a69a-44df043d8db5",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are students guided in developing personal portfolios that include AI competencies?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c90b2621-2922-45e4-b912-4f4e888cbc52",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Is AI career guidance integrated into student advisory or career centre services?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "b16bd125-244e-402a-8a9e-d8ace69b6b15",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is there a university-wide strategy to embed employability within AI-related programs?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "cf5e1cc8-a468-4161-bc5b-53b9fea3a6f6",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are employer and industry partnerships guided by a formal engagement plan?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "cc183dca-6c67-4566-9924-ae54c1cbcfa4",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does the institution align academic offerings with national or regional workforce trends in AI?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c84e84d4-ee68-4cdf-8727-ee46f460fe18",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Does the institution have adequate infrastructure (platforms, content, facilitators) to support lifelong AI learning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "d203a0c8-2110-4069-b359-9c495101bca6",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are non-academic staff and facilitators trained to deliver or support AI-related programs?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c872acba-d002-4d37-a00b-0289575d148d",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "How confident is the institution in expanding AI learning offerings to scale?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "13361c06-f796-4ca8-98ad-9a109172237c",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "How affordable are the current AI learning offerings for working professionals or staff?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "7f3ca356-db4a-4712-b628-3d92d42a4fc4",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are feedback and outcome data collected from AI workshop or training participants?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "0935ae26-e29f-46d6-a73c-50f0495b2bc9",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are program adjustments made based on learner needs and workplace trends?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c698fd6d-d1b7-4d53-b702-ef18b83cab9d",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Do AI learning offerings attract repeat participants or referrals from the broader workforce?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "e5a477fc-c9a4-460b-a05a-bf8c8a627c70",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are short AI courses, microcredentials, or workshops actively offered to the public or staff?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "74aa7246-17e9-47c7-a729-8e6147d53850",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Does the university partner with employers or training agencies to co-deliver AI courses?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "d49c7398-374a-486c-b371-99ee0f1aeb9d",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are outreach and enrolment systems streamlined for non-traditional learners?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "4e5c3c5e-608b-4a8a-be91-24fe2acff305",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is there a formal strategy for delivering AI learning to working professionals and the broader community?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "bd1ad04c-8e69-44fc-9f3a-ee0bb0e546de",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does your university align its lifelong learning agenda with national workforce development goals?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "5ab0eaab-63ff-4fea-a545-2e07b20d0804",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are AI upskilling initiatives supported at the leadership level and resourced institutionally?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "eddca2bc-4a6a-4db1-8cde-a4f9637a92ba",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are resources (tools, labs, platforms) available for AI-integrated learning and research?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "9f3b2844-1d4b-4cb8-b57c-19a7bfbc2fe8",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are faculty confident and prepared to develop or teach AI-related content?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "36d1a0d6-4f83-498f-a640-f68928f8427d",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Does the institution have processes in place to regularly evaluate and adapt AI-related academic content?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a5bc7600-3f89-47d7-9004-770db9c17193",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Do students engage in AI-related research, competitions, or innovation projects?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "d31afc8d-a666-47f1-9ffa-15177e004ec5",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Is there regular feedback collected from faculty and students on the effectiveness of AI-enhanced learning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "91b92c65-1339-4328-a02d-42d47e51c546",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are academic outcomes or research outputs linked to AI initiatives systematically tracked?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "741b22f2-8f2f-487f-ac09-218815d5b4fb",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are AI concepts embedded in the curriculum across disciplines?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "acd5c2f4-b9f4-4e84-8d48-69897e46081c",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are faculty trained and encouraged to use AI tools and technologies in teaching and learning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "02df71e0-616c-4b9b-8a7a-8a7ce64690e1",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Is there institutional support for interdisciplinary or AI-based research projects?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "23acc460-0a5e-4e85-aa5e-d80f75e19554",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does your university formally plan to integrate AI into academic strategy and faculty development?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "83815666-8cfc-444a-9cfc-bd253939bfd9",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are academic leadership teams actively involved in AI-related initiatives and curriculum planning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a2f62554-c10d-4405-8486-a6b25ab30fbc",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is there a university-wide vision for AI-enabled teaching and research?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "e3d24260-0f72-46fe-ade7-4f19963b033a",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "What budget model does your institution currently use or plan for AI implementation?",
+                    "question_type": "multiple_choice",
+                    "user_choice": "Per-student / Month model (USD 20–49 per student)",
+                    "options": [
+                        "No defined budget currently allocated",
+                        "Fixed annual budget aligned with Question 2 (e.g., USD 100,000–300,000)",
+                        "Per-student / Month model (Less than USD 20 per student)",
+                        "Per-student / Month model (USD 20–49 per student)",
+                        "Per-student / Month model (USD 50–99 per student)"
+                    ]
+                },
+                {
+                    "question_id": "8aae6901-5e81-482b-a4b7-ffa00583cf2c",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are there sustainable cost-sharing or recovery mechanisms (e.g., tiered access pricing, student subscription models) in place to maintain AI initiatives?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "11fd9b79-f038-4940-b894-00c75041254e",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are leaders and staff aware of AI's implications for their functions and roles?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "1f8bb5cb-127e-464a-abc4-550d4607c3b7",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "How confident is the institution in scaling AI initiatives over the next 2–3 years?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "23bf964f-51eb-4be1-b6a7-51881abac955",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Does the institution regularly evaluate the progress or outcomes of AI strategy implementation?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "975553e9-7a56-49ac-a749-87eb4babc183",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are inputs from stakeholders (e.g., faculty, staff, partners) regularly gathered to refine AI direction?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "3dc4826b-7749-40f7-bd9e-57a62bed4706",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "To what extent does AI leadership maintain transparency with internal or external stakeholders?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a35a60cb-7e27-457e-b899-a552be6d2598",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are there established governance structures specifically responsible for AI initiatives?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "ab2af54e-42a0-46fa-b9b5-a16aa769ead1",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Does the institution have designated personnel or units managing AI adoption?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "44e84624-5a89-4de9-9b9a-f15af6322de3",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are cross-functional teams (academic, IT, admin) involved in AI planning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c00264db-5fcf-4db7-85bd-98a8ff8f95df",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does your university have a clearly articulated vision for AI integrated into its institutional strategy?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "693eb1b9-5a45-42ba-918e-2b3ec86fcd9f",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "What is the estimated annual budget your institution would consider feasible for AI strategy implementation?",
+                    "question_type": "multiple_choice",
+                    "user_choice": "USD 100,000–300,000",
+                    "options": [
+                        "Less than USD 100,000",
+                        "USD 100,000–300,000",
+                        "USD 300,001–500,000",
+                        "More than USD 500,000"
+                    ]
+                },
+                {
+                    "question_id": "f9863443-82a2-4d27-8633-86df4a7df51d",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is AI transformation reflected in the university's long-term planning or mission documents?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a61defbf-b264-4b54-8865-edbf7dca2bef",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are executive leaders actively engaged in driving AI strategy and oversight?",
+                    "question_type": "likert_scale",
+                    "user_choice": 5,
+                    "scale_range": "1-5"
+                }
+            ]
+        },
+        {
+            "respondent_profile": {
+                "profile_id": "0e3f2e35-4211-46e5-9d5e-6015c219e087",
+                "stakeholder_group": "User Group B"
+            },
+            "survey_responses": [
+                {
+                    "question_id": "59346b00-46ce-4cb4-a69a-44df043d8db5",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are students guided in developing personal portfolios that include AI competencies?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c90b2621-2922-45e4-b912-4f4e888cbc52",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Is AI career guidance integrated into student advisory or career centre services?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a58460b4-62ca-48eb-8f64-6c58e554e029",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Is there internal capacity (people, tools, platforms) to support employer engagement and talent matching?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "90032a18-419b-4bef-9d21-a44d6037c708",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are institutional teams prepared to sustain AI-related collaboration beyond short-term projects?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "5e5aeaf2-20c1-4ecb-8cb6-4f89f5cbb77e",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Does the university have a system to coordinate AI-related partnerships with external organizations?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "b16bd125-244e-402a-8a9e-d8ace69b6b15",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is there a university-wide strategy to embed employability within AI-related programs?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "87f912f1-6fd8-4979-8ff3-fc61c7d361cb",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are employers invited to provide feedback on AI-related program quality or graduate readiness?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "7af2e923-03dc-479b-b49a-8fbeb72e8c9d",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Does the university collect data on employment outcomes for graduates of AI-enhanced programs?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "15802133-6b8e-419e-a79f-ce6cdcf08fd1",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are AI-specific alumni and employer feedback loops used to inform curriculum updates?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a42107db-1a56-42bb-9041-94da94c94410",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are students placed in internships or field projects involving AI?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "5ab0eaab-63ff-4fea-a545-2e07b20d0804",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are AI upskilling initiatives supported at the leadership level and resourced institutionally?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "cf5e1cc8-a468-4161-bc5b-53b9fea3a6f6",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are employer and industry partnerships guided by a formal engagement plan?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "cc183dca-6c67-4566-9924-ae54c1cbcfa4",
+                    "question_topic": "Employability & Partnership",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does the institution align academic offerings with national or regional workforce trends in AI?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c84e84d4-ee68-4cdf-8727-ee46f460fe18",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Does the institution have adequate infrastructure (platforms, content, facilitators) to support lifelong AI learning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "d203a0c8-2110-4069-b359-9c495101bca6",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are non-academic staff and facilitators trained to deliver or support AI-related programs?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c872acba-d002-4d37-a00b-0289575d148d",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "How confident is the institution in expanding AI learning offerings to scale?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "13361c06-f796-4ca8-98ad-9a109172237c",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "How affordable are the current AI learning offerings for working professionals or staff?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "7f3ca356-db4a-4712-b628-3d92d42a4fc4",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are feedback and outcome data collected from AI workshop or training participants?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "0935ae26-e29f-46d6-a73c-50f0495b2bc9",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are program adjustments made based on learner needs and workplace trends?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c698fd6d-d1b7-4d53-b702-ef18b83cab9d",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Do AI learning offerings attract repeat participants or referrals from the broader workforce?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "e5a477fc-c9a4-460b-a05a-bf8c8a627c70",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are short AI courses, microcredentials, or workshops actively offered to the public or staff?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "74aa7246-17e9-47c7-a729-8e6147d53850",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Does the university partner with employers or training agencies to co-deliver AI courses?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "d49c7398-374a-486c-b371-99ee0f1aeb9d",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are outreach and enrolment systems streamlined for non-traditional learners?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "4e5c3c5e-608b-4a8a-be91-24fe2acff305",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is there a formal strategy for delivering AI learning to working professionals and the broader community?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "bd1ad04c-8e69-44fc-9f3a-ee0bb0e546de",
+                    "question_topic": "Lifelong Learning & Workforce Development",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does your university align its lifelong learning agenda with national workforce development goals?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "eddca2bc-4a6a-4db1-8cde-a4f9637a92ba",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are resources (tools, labs, platforms) available for AI-integrated learning and research?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "9f3b2844-1d4b-4cb8-b57c-19a7bfbc2fe8",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are faculty confident and prepared to develop or teach AI-related content?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "36d1a0d6-4f83-498f-a640-f68928f8427d",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Does the institution have processes in place to regularly evaluate and adapt AI-related academic content?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a5bc7600-3f89-47d7-9004-770db9c17193",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Do students engage in AI-related research, competitions, or innovation projects?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "d31afc8d-a666-47f1-9ffa-15177e004ec5",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Is there regular feedback collected from faculty and students on the effectiveness of AI-enhanced learning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "91b92c65-1339-4328-a02d-42d47e51c546",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are academic outcomes or research outputs linked to AI initiatives systematically tracked?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "741b22f2-8f2f-487f-ac09-218815d5b4fb",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are AI concepts embedded in the curriculum across disciplines?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "acd5c2f4-b9f4-4e84-8d48-69897e46081c",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are faculty trained and encouraged to use AI tools and technologies in teaching and learning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "02df71e0-616c-4b9b-8a7a-8a7ce64690e1",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Is there institutional support for interdisciplinary or AI-based research projects?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "23acc460-0a5e-4e85-aa5e-d80f75e19554",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does your university formally plan to integrate AI into academic strategy and faculty development?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "83815666-8cfc-444a-9cfc-bd253939bfd9",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are academic leadership teams actively involved in AI-related initiatives and curriculum planning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a2f62554-c10d-4405-8486-a6b25ab30fbc",
+                    "question_topic": "Academic Excellence",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is there a university-wide vision for AI-enabled teaching and research?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "8aae6901-5e81-482b-a4b7-ffa00583cf2c",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are there sustainable cost-sharing or recovery mechanisms (e.g., tiered access pricing, student subscription models) in place to maintain AI initiatives?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "e3d24260-0f72-46fe-ade7-4f19963b033a",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "What budget model does your institution currently use or plan for AI implementation?",
+                    "question_type": "multiple_choice",
+                    "user_choice": "No defined budget currently allocated",
+                    "options": [
+                        "No defined budget currently allocated",
+                        "Fixed annual budget aligned with Question 2 (e.g., USD 100,000–300,000)",
+                        "Per-student / Month model (Less than USD 20 per student)",
+                        "Per-student / Month model (USD 20–49 per student)",
+                        "Per-student / Month model (USD 50–99 per student)"
+                    ]
+                },
+                {
+                    "question_id": "11fd9b79-f038-4940-b894-00c75041254e",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "Are leaders and staff aware of AI's implications for their functions and roles?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "1f8bb5cb-127e-464a-abc4-550d4607c3b7",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Readiness",
+                    "question_text": "How confident is the institution in scaling AI initiatives over the next 2–3 years?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "23bf964f-51eb-4be1-b6a7-51881abac955",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Does the institution regularly evaluate the progress or outcomes of AI strategy implementation?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "975553e9-7a56-49ac-a749-87eb4babc183",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "Are inputs from stakeholders (e.g., faculty, staff, partners) regularly gathered to refine AI direction?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "3dc4826b-7749-40f7-bd9e-57a62bed4706",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Impact/Feedback",
+                    "question_text": "To what extent does AI leadership maintain transparency with internal or external stakeholders?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a35a60cb-7e27-457e-b899-a552be6d2598",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are there established governance structures specifically responsible for AI initiatives?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "ab2af54e-42a0-46fa-b9b5-a16aa769ead1",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Does the institution have designated personnel or units managing AI adoption?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "44e84624-5a89-4de9-9b9a-f15af6322de3",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Operational",
+                    "question_text": "Are cross-functional teams (academic, IT, admin) involved in AI planning?",
+                    "question_type": "likert_scale",
+                    "user_choice": 3,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "c00264db-5fcf-4db7-85bd-98a8ff8f95df",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Does your university have a clearly articulated vision for AI integrated into its institutional strategy?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "693eb1b9-5a45-42ba-918e-2b3ec86fcd9f",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "What is the estimated annual budget your institution would consider feasible for AI strategy implementation?",
+                    "question_type": "multiple_choice",
+                    "user_choice": "Less than USD 100,000",
+                    "options": [
+                        "Less than USD 100,000",
+                        "USD 100,000–300,000",
+                        "USD 300,001–500,000",
+                        "More than USD 500,000"
+                    ]
+                },
+                {
+                    "question_id": "f9863443-82a2-4d27-8633-86df4a7df51d",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Is AI transformation reflected in the university's long-term planning or mission documents?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                },
+                {
+                    "question_id": "a61defbf-b264-4b54-8865-edbf7dca2bef",
+                    "question_topic": "Strategic Alignment",
+                    "question_sub_topic": "Strategic",
+                    "question_text": "Are executive leaders actively engaged in driving AI strategy and oversight?",
+                    "question_type": "likert_scale",
+                    "user_choice": 2,
+                    "scale_range": "1-5"
+                }
+            ]
+        }
+    ]
+}

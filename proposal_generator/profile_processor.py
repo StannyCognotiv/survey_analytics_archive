@@ -7,9 +7,11 @@ Based on PRD section 3.2 (Profile Module) and 6.2 (Step 2 Validation)
 import json
 import logging
 from typing import Dict, Any, Tuple
+from pathlib import Path
 from langchain_openai import ChatOpenAI
 from .prompts.profile_prompt import format_profile_prompt
 from .proposal_utils import clean_and_parse_json
+from .proposal_file_processor import save_formatted_prompt
 
 
 def process_profile_step(shared_state, system_config: Dict[str, Any]) -> Dict[str, Any]:
@@ -35,6 +37,12 @@ def process_profile_step(shared_state, system_config: Dict[str, Any]) -> Dict[st
         
         # Format the profile prompt with Step 1 analysis
         profile_prompt = format_profile_prompt(step1_analysis)
+        
+        # Save formatted prompt if enabled and output directory available
+        output_dir = getattr(shared_state, 'output_dir', None)
+        if (output_dir and 
+            system_config.get('file_processing', {}).get('save_prompts', False)):
+            save_formatted_prompt(Path(output_dir), 2, profile_prompt)
         
         # Initialize LLM with system configuration
         llm = ChatOpenAI(

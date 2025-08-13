@@ -189,7 +189,6 @@ def execute_workflow(system_config: Dict[str, Any],
     
     # Initialize shared state
     input_files = InputFilePaths(
-        survey_instrument_path=run_config['input_files']['survey_instrument_path'],
         quantitative_data_path=run_config['input_files']['quantitative_data_path'],
         qualitative_analysis_path=run_config['input_files']['qualitative_analysis_path']
     )

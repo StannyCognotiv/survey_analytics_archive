@@ -42,3 +42,4 @@ file_processing:
   max_file_size_mb: 50      # Maximum input file size
   text_encoding: "utf-8"    # Default text encoding
   save_intermediates: true  # Save intermediate results for debugging
+  save_prompts: false        # Save formatted prompts for debugging and transparency

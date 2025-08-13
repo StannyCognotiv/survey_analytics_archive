@@ -15,9 +15,8 @@ class InputFilePaths(BaseModel):
     Single responsibility: Track input file locations
     Based on PRD section 4.1 - Input File Paths
     """
-    survey_instrument_path: str = Field(..., description="Survey instrument file location")
-    quantitative_data_path: str = Field(..., description="CSV data files (quantitative responses)")
-    qualitative_analysis_path: str = Field(..., description="Qualitative analysis results (JSON format)")
+    quantitative_data_path: str = Field(..., description="JSON data file (quantitative responses)")
+    qualitative_analysis_path: Optional[str] = Field(default=None, description="Qualitative analysis results (JSON format)")
 
 
 class ProcessedContent(BaseModel):
@@ -25,7 +24,7 @@ class ProcessedContent(BaseModel):
     Single responsibility: Store processed content loaded dynamically by modules
     Based on PRD section 4.1 - Processed Content
     """
-    # Complete formatted survey data for Step 1 input
+    # Topic-based data dictionary for Step 1 input (stores topic data instead of complete survey text)
     complete_formatted_survey_data: Optional[str] = None
     
     # Module outputs and data flow

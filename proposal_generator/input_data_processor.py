@@ -36,16 +36,14 @@ class AnalysisInputProcessor:
         self.config = config or SurveyConfig()
         self.validation_results = {}
         
-    def format_inputs_for_analysis(self, survey_file_path: str, 
-                                  quantitative_data_path: str, 
-                                  qualitative_analysis_path: str) -> Dict[str, str]:
+    def format_inputs_for_analysis(self, quantitative_data_path: str, 
+                                  qualitative_analysis_path: Optional[str]) -> Dict[str, str]:
         """
         Main processing pipeline to format inputs for analysis module
         
         Args:
-            survey_file_path: Path to survey data JSON
-            quantitative_data_path: Path to quantitative data JSON (same as survey_file_path for current format)
-            qualitative_analysis_path: Path to qualitative analysis JSON
+            quantitative_data_path: Path to quantitative response data JSON (contains survey responses and metadata)
+            qualitative_analysis_path: Path to qualitative analysis JSON (optional - None for quantitative-only)
             
         Returns:
             Dict mapping topic names to formatted survey data for topic-based analysis
@@ -53,8 +51,13 @@ class AnalysisInputProcessor:
         logger.info("Starting survey data processing for analysis module")
         
         # Load data
-        survey_data = self._load_json_file(survey_file_path)
-        text_analysis = self._load_json_file(qualitative_analysis_path)
+        survey_data = self._load_json_file(quantitative_data_path)
+        
+        # Load qualitative analysis if available, otherwise use empty structure
+        if qualitative_analysis_path is not None:
+            text_analysis = self._load_json_file(qualitative_analysis_path)
+        else:
+            text_analysis = {'survey_questions': []}  # Empty structure that existing code expects
         
         # Phase 1: Input Processing & Validation
         logger.info("Phase 1: Input Processing & Validation")
@@ -70,7 +73,7 @@ class AnalysisInputProcessor:
         
         # Phase 4: Generate Topic-Based Formatted Reports
         logger.info("Phase 4: Generate Topic-Based Formatted Reports")
-        topic_reports = self._generate_topic_based_reports(integrated_analysis, survey_data, text_analysis)
+        topic_reports = self._generate_topic_based_reports(integrated_analysis)
         
         logger.info("Survey data processing for analysis completed")
         return topic_reports
@@ -390,49 +393,6 @@ class AnalysisInputProcessor:
         statistics['text_analysis'] = text_data
         return statistics
     
-    def _generate_survey_questions_section(self, integrated_data: Dict, survey_data: Dict) -> str:
-        """Generate Survey Questions section of markdown"""
-        
-        markdown = ["# Complete Survey Questions", "", "## Survey Questions by Topic"]
-        
-        # Get all questions organized by topic and subtopic
-        questions_by_topic = defaultdict(lambda: defaultdict(list))
-        
-        # Extract questions from survey data
-        for response in survey_data.get('responses', []):
-            for question in response['survey_responses']:
-                topic = question['question_topic']
-                subtopic = question['question_sub_topic']
-                
-                # Create question entry if not exists
-                question_key = question['question_id']
-                if not any(q['question_id'] == question_key for q in questions_by_topic[topic][subtopic]):
-                    question_entry = {
-                        'question_id': question['question_id'],
-                        'question_text': question.get('question_text', ''),
-                        'question_type': question['question_type'],
-                        'scale_range': question.get('scale_range'),
-                        'options': question.get('options', [])
-                    }
-                    questions_by_topic[topic][subtopic].append(question_entry)
-        
-        # Generate markdown for each topic
-        for i, topic in enumerate(sorted(questions_by_topic.keys()), 1):
-            # Format topic name for display
-            topic_display = topic.replace('_', ' ').title()
-            markdown.extend(["", f"### TOPIC {i}: {topic_display}"])
-            
-            for subtopic in sorted(questions_by_topic[topic].keys()):
-                # Format subtopic name for display
-                subtopic_display = subtopic.replace('_', ' ').title()
-                markdown.extend(["", f"#### {subtopic_display}"])
-                
-                # Add questions
-                for j, question in enumerate(questions_by_topic[topic][subtopic], 1):
-                    question_type_display = self._format_question_type_for_display(question)
-                    markdown.append(f"{j}. ({question_type_display}) {question['question_text']}")
-        
-        return '\n'.join(markdown)
     
     def _format_question_type_for_display(self, question: Dict) -> str:
         """Format question type for display in survey questions section"""
@@ -556,20 +516,18 @@ class AnalysisInputProcessor:
         
         return markdown
     
-    def _generate_topic_based_reports(self, integrated_data: Dict, survey_data: Dict, text_analysis: Dict) -> Dict[str, str]:
+    def _generate_topic_based_reports(self, integrated_data: Dict) -> Dict[str, str]:
         """Generate topic-based reports for analysis"""
         
         # Generate common sections
-        survey_questions = self._generate_survey_questions_section(integrated_data, survey_data)
         data_section = self._generate_data_section(integrated_data)
         
         topic_reports = {}
         topics = self._get_topics_from_data(integrated_data)
         
         for i, topic in enumerate(topics, 1):
-            # Each topic gets: Survey Questions + Data + Topic Section
+            # Each topic gets: Data + Topic Section
             topic_markdown_parts = [
-                survey_questions,
                 data_section,
                 self._generate_topic_section(topic, i, integrated_data)
             ]

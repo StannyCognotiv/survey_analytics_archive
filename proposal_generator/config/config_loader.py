@@ -64,7 +64,7 @@ def load_run_config(run_config_path: str) -> Dict[str, Any]:
         
         # Validate that input file paths are specified
         input_files = config['input_files']
-        required_inputs = ['survey_instrument_path', 'quantitative_data_path', 'qualitative_analysis_path']
+        required_inputs = ['quantitative_data_path', 'qualitative_analysis_path']
         
         for input_key in required_inputs:
             if input_key not in input_files or not input_files[input_key]:

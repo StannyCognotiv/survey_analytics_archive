@@ -31,8 +31,8 @@ from .proposal_workflow import execute_workflow
 
 
 def run_proposal_generation(
-    survey_data_path: str,
-    classification_summary_path: str,
+    quantitative_data_path: str,
+    classification_summary_path: Optional[str],
     output_dir: str,
     config_overrides: Optional[Dict[str, Any]] = None
 ) -> Dict[str, Any]:
@@ -40,8 +40,8 @@ def run_proposal_generation(
     Run proposal generation workflow
     
     Args:
-        survey_data_path: Path to original survey data (for survey_instrument_path and quantitative_data_path)
-        classification_summary_path: Path to classification results (for qualitative_analysis_path)
+        quantitative_data_path: Path to quantitative response data JSON
+        classification_summary_path: Path to classification results (optional - None for quantitative-only)
         output_dir: Directory for proposal outputs
         config_overrides: Optional config parameter overrides
     
@@ -79,9 +79,8 @@ def run_proposal_generation(
         print("Creating run configuration...")
         run_config = {
             'input_files': {
-                'survey_instrument_path': survey_data_path,
-                'quantitative_data_path': survey_data_path,
-                'qualitative_analysis_path': classification_summary_path
+                'quantitative_data_path': quantitative_data_path,
+                'qualitative_analysis_path': classification_summary_path if classification_summary_path else None
             },
             'output_settings': {
                 'output_base_directory': output_dir,
@@ -99,6 +98,13 @@ def run_proposal_generation(
                 'focus_areas': []
             }
         }
+        
+        # Add validation logic and set analysis mode
+        if not classification_summary_path or not os.path.exists(classification_summary_path):
+            print("ℹ️  No classification summary provided - running quantitative-only analysis")
+            run_config['processing_options']['analysis_mode'] = 'quantitative_only'
+        else:
+            run_config['processing_options']['analysis_mode'] = 'full_analysis'
         
         # Apply config overrides if provided
         if config_overrides:
@@ -119,7 +125,7 @@ def run_proposal_generation(
         setup_logging(actual_output_dir, log_level)
         
         logging.info("Starting University AI Readiness Analysis via API")
-        logging.info(f"Survey data path: {survey_data_path}")
+        logging.info(f"Quantitative data path: {quantitative_data_path}")
         logging.info(f"Classification summary path: {classification_summary_path}")
         logging.info(f"Output directory: {actual_output_dir}")
         
@@ -155,6 +161,20 @@ def run_proposal_generation(
             if os.path.exists(step2_path):
                 intermediate_files["step2_profile"] = step2_path
         
+        # Collect prompt file paths
+        prompts_dir = os.path.join(actual_output_dir, "prompts")
+        if os.path.exists(prompts_dir):
+            step1_prompt_path = os.path.join(prompts_dir, "step1_analysis_prompt.txt")
+            step2_prompt_path = os.path.join(prompts_dir, "step2_profile_prompt.txt")
+            step3_prompt_path = os.path.join(prompts_dir, "step3_proposal_prompt.txt")
+            
+            if os.path.exists(step1_prompt_path):
+                intermediate_files["step1_prompt"] = step1_prompt_path
+            if os.path.exists(step2_prompt_path):
+                intermediate_files["step2_prompt"] = step2_prompt_path
+            if os.path.exists(step3_prompt_path):
+                intermediate_files["step3_prompt"] = step3_prompt_path
+        
         duration = time.time() - start_time
         
         # Success summary
@@ -167,6 +187,9 @@ def run_proposal_generation(
         
         if system_config.get('file_processing', {}).get('save_intermediates'):
             print(f"🔍 Intermediate results: {actual_output_dir}/intermediates/")
+        
+        if system_config.get('file_processing', {}).get('save_prompts'):
+            print(f"📝 Formatted prompts: {actual_output_dir}/prompts/")
         
         logging.info("University AI Readiness Analysis completed successfully via API")
         
@@ -228,7 +251,7 @@ def run_proposal_generation(
 if __name__ == "__main__":
     # Test the API with sample data
     test_result = run_proposal_generation(
-        survey_data_path="static/inputs/vietnam_responses_survey_data.json",
+        quantitative_data_path="static/inputs/vietnam_responses_survey_data.json",
         classification_summary_path="static/inputs/classification_summary.json",
         output_dir="static/outputs/api_test",
         config_overrides={

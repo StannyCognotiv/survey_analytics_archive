@@ -6,9 +6,11 @@ Based on PRD section 3.1 (Analysis Module) and 6.1 (Step 1 Validation)
 
 import logging
 from typing import Dict, Any, Tuple
+from pathlib import Path
 from langchain_openai import ChatOpenAI
 from .prompts.analysis_prompt import format_topic_analysis_prompt
 from .input_data_processor import AnalysisInputProcessor
+from .proposal_file_processor import save_formatted_prompt
 
 
 def process_analysis_step(shared_state, system_config: Dict[str, Any]) -> str:
@@ -29,20 +31,34 @@ def process_analysis_step(shared_state, system_config: Dict[str, Any]) -> str:
         # Use analysis input processor to prepare data for analysis (now returns dict by topic)
         input_processor = AnalysisInputProcessor()
         topic_data_dict = input_processor.format_inputs_for_analysis(
-            shared_state.input_files.survey_instrument_path,
             shared_state.input_files.quantitative_data_path,
             shared_state.input_files.qualitative_analysis_path
         )
         
-        # Store topic data in shared state for backward compatibility
+        # Store topic data dictionary in shared state (replaces complete survey text)
         shared_state.processed_content.complete_formatted_survey_data = topic_data_dict
         
-        # Process each topic separately with validation
+        # Process each topic separately with validation and collect prompts
         topic_analyses = []
+        all_topic_prompts = []
+        
         for topic, topic_markdown in topic_data_dict.items():
             logging.info(f"Processing topic: {topic}")
+            
+            # Format the topic prompt and collect it
+            analysis_prompt = format_topic_analysis_prompt(topic_markdown)
+            prompt_section = f"{'='*60}\nTOPIC: {topic}\n{'='*60}\n\n{analysis_prompt}\n\n"
+            all_topic_prompts.append(prompt_section)
+            
+            # Process the topic analysis
             topic_analysis = process_topic_analysis(topic_markdown, system_config, topic)
             topic_analyses.append(topic_analysis)
+        
+        # Save combined prompts if enabled
+        output_dir = getattr(shared_state, 'output_dir', None)
+        if (output_dir and system_config.get('file_processing', {}).get('save_prompts', False)):
+            combined_prompt = "\n".join(all_topic_prompts)
+            save_formatted_prompt(Path(output_dir), 1, combined_prompt)
         
         # Concatenate all topic analyses
         analysis_output = _concatenate_topic_analyses(topic_analyses)

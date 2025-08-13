@@ -7,9 +7,11 @@ Based on PRD section 3.3 (Proposal Module) and 6.3 (Step 3 Validation)
 import json
 import logging
 from typing import Dict, Any, Tuple
+from pathlib import Path
 from langchain_openai import ChatOpenAI
 from .prompts.proposal_prompt import format_proposal_prompt
 from .proposal_utils import clean_and_parse_json
+from .proposal_file_processor import save_formatted_prompt
 
 
 def process_proposal_step(shared_state, system_config: Dict[str, Any]) -> Dict[str, Any]:
@@ -42,6 +44,12 @@ def process_proposal_step(shared_state, system_config: Dict[str, Any]) -> Dict[s
         
         # Format the proposal prompt with Step 1 & 2 data
         proposal_prompt = format_proposal_prompt(step1_analysis, step2_profile_str)
+        
+        # Save formatted prompt if enabled and output directory available
+        output_dir = getattr(shared_state, 'output_dir', None)
+        if (output_dir and 
+            system_config.get('file_processing', {}).get('save_prompts', False)):
+            save_formatted_prompt(Path(output_dir), 3, proposal_prompt)
         
         # Initialize LLM with system configuration
         llm = ChatOpenAI(

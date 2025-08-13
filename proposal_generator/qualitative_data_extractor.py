@@ -115,7 +115,10 @@ class QualitativeExtractor:
             questions_by_topic[topic] += 1
 
         for group in stakeholder_counts:
-            stakeholder_counts[group] = stakeholder_counts[group] // len(open_questions)
+            if len(open_questions) > 0:
+                stakeholder_counts[group] = stakeholder_counts[group] // len(open_questions)
+            else:
+                stakeholder_counts[group] = 0  # No open questions to distribute across
         
         return {
             'survey_id': batch_metadata.get('survey_id', 'unknown'),
@@ -135,6 +138,18 @@ class QualitativeExtractor:
             return {}
         
         print("🔄 Extracting qualitative responses...")
+        
+        # Check if survey has any open-text questions
+        has_open_text = any(
+            question.get('question_type') == 'open_text'
+            for response in self.raw_data.get('responses', [])
+            for question in response.get('survey_responses', [])
+        )
+
+        if not has_open_text:
+            print("ℹ️  No open-text questions found in survey data")
+            print("   Returning empty qualitative dataset")
+            return {}
         
         # Collect all open-ended questions and their responses
         questions_data = defaultdict(lambda: {
@@ -247,6 +262,9 @@ class QualitativeExtractor:
             pillar = question['question_topic']
             pillar_question_counts[pillar] += 1
         
+        # Calculate average responses per question (fix format specifier issue)
+        avg_responses_per_question = f"{total_responses / total_questions:.1f}" if total_questions > 0 else "N/A"
+        
         report = f"""
 📊 QUALITATIVE DATA EXTRACTION SUMMARY REPORT
 {'=' * 60}
@@ -259,7 +277,7 @@ SURVEY METADATA:
 EXTRACTION RESULTS:
 - Total Open-Ended Questions: {total_questions}
 - Total Qualitative Responses: {total_responses}
-- Average Responses per Question: {total_responses / total_questions:.1f}
+- Average Responses per Question: {avg_responses_per_question}
 
 RESPONSES BY STAKEHOLDER GROUP:
 """

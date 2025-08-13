@@ -28,6 +28,10 @@ def create_output_directory(base_output_dir: str = "outputs") -> Path:
     intermediates_dir = output_dir / "intermediates"
     intermediates_dir.mkdir(exist_ok=True)
     
+    # Create prompts subdirectory
+    prompts_dir = output_dir / "prompts"
+    prompts_dir.mkdir(exist_ok=True)
+    
     print(f"Created output directory: {output_dir}")
     return output_dir
 
@@ -59,6 +63,34 @@ def save_intermediate_result(output_dir: Path, step_number: int, content: str, i
         
     except Exception as e:
         print(f"Warning: Could not save intermediate result {filename}: {e}")
+
+
+def save_formatted_prompt(output_dir: Path, step_number: int, prompt_content: str) -> None:
+    """
+    Single responsibility: Save formatted prompts for debugging and transparency
+    Based on PRD section 8.3 - Save prompts sent to LLM for debugging
+    """
+    prompts_dir = output_dir / "prompts"
+    
+    if step_number == 1:
+        filename = "step1_analysis_prompt.txt"
+    elif step_number == 2:
+        filename = "step2_profile_prompt.txt"
+    elif step_number == 3:
+        filename = "step3_proposal_prompt.txt"
+    else:
+        return  # Only save prompts for defined steps
+    
+    file_path = prompts_dir / filename
+    
+    try:
+        with open(file_path, 'w', encoding='utf-8') as f:
+            f.write(prompt_content)
+        
+        print(f"Saved formatted prompt: {file_path}")
+        
+    except Exception as e:
+        print(f"Warning: Could not save prompt {filename}: {e}")
 
 
 def save_final_output(output_dir: Path, 
@@ -131,7 +163,6 @@ def save_run_metadata(output_dir: Path,
             "run_config": run_config
         },
         "input_files": {
-            "survey_instrument": shared_state.input_files.survey_instrument_path,
             "quantitative_data": shared_state.input_files.quantitative_data_path,
             "qualitative_analysis": shared_state.input_files.qualitative_analysis_path
         }
